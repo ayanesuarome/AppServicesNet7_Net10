@@ -40,7 +40,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy(name: "northwindMvc",
         policy =>
         {
-            policy.WithOrigins("https://localhost:5092");
+            policy.WithOrigins("http://localhost:5072");
         });
 });
 // Authorization and Authentication using JWT Bearer
@@ -83,8 +83,7 @@ var app = builder.Build();
 if (!useMicrosoftRateLimiting)
 {
     using IServiceScope scope = app.Services.CreateScope();
-    IClientPolicyStore clientPolicyStore = scope.ServiceProvider
-        .GetRequiredService<IClientPolicyStore>();
+    IClientPolicyStore clientPolicyStore = scope.ServiceProvider.GetRequiredService<IClientPolicyStore>();
     await clientPolicyStore.SeedAsync();
 }
 
@@ -123,13 +122,14 @@ else
 }
 
 // Enables same CORS policy to the whole web servie.
-//app.UseCors(policyName: "northwindMvc");
+// app.UseCors(policyName: "northwindMvc");
 app.UseCors();
 
 // Authentication and Authorization
 app.UseAuthorization();
 
 app.MapGet("/", () => "Hello World!").ExcludeFromDescription();
+
 app.MapGet("/secret", (ClaimsPrincipal user) =>
 $"Welcome, {user.Identity?.Name ?? "secure user"}. The secret ingredient is love.")
     .RequireAuthorization()

@@ -36,10 +36,10 @@ namespace Northwind.WebApi.Client.Mvc.Controllers
         [Route("home/products/{name?}")]
         public async Task<IActionResult> Products([FromQuery] string? name)
         {
-            HttpClient client = _clientFactory.CreateClient(
-            name: "Northwind.WebApi.Service");
+            HttpClient client = _clientFactory.CreateClient(name: "Northwind.WebApi.Service");
             HttpRequestMessage request = new(
-            method: HttpMethod.Get, requestUri: $"api/products/{name}");
+                method: HttpMethod.Get,
+                requestUri: $"api/products/{name}");
             HttpResponseMessage response = await client.SendAsync(request);
 
             if(response.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
@@ -53,10 +53,10 @@ namespace Northwind.WebApi.Client.Mvc.Controllers
                 }
             }
 
-            IEnumerable<Product>? model = await response.Content
-            .ReadFromJsonAsync<IEnumerable<Product>>();
+            IEnumerable<Product>? model = await response.Content.ReadFromJsonAsync<IEnumerable<Product>>();
             
             ViewData["baseaddress"] = client.BaseAddress;
+            
             return View(model);
         }
 

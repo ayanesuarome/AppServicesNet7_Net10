@@ -1,5 +1,6 @@
-POST https://localhost:5091/api/products/
+POST http://localhost:5071/api/products/
 Content-Type: application/json
+
 {
   "productName": "Harry's Hamburgers",
   "supplierId": 7,

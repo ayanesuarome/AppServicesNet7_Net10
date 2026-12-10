@@ -1,4 +1,4 @@
-using System.Net.Http.Headers;
+using System.Net.Http.Headers; // MediaTypeWithQualityHeaderValue
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,7 +7,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddHttpClient("Northwind.WebApi.Service",
     configureClient: options =>
     {
-        options.BaseAddress = new("https://localhost:5091/");
+        options.BaseAddress = new("http://localhost:5071/");
         options.DefaultRequestHeaders.Accept.Add(
         new MediaTypeWithQualityHeaderValue("application/json", 1.0));
         // specify rate limiting client id
