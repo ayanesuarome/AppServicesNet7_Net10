@@ -1,0 +1,30 @@
+GET https://localhost:5101/catalog/categories/
+    ?$select=CategoryId,CategoryName HTTP/1.1
+
+###
+GET https://localhost:5101/catalog/products/
+    ?$filter=startswith(ProductName,'Ch') or (UnitPrice gt 50)
+
+###
+https://localhost:5101/catalog/products/
+    ?$filter=startswith(ProductName,'Ch') or (UnitPrice gt 50)
+    &$select=ProductId,ProductName,UnitPrice
+
+###
+GET https://localhost:5101/catalog/products/
+    ?$orderby=UnitPrice desc,ProductName
+    &$select=ProductId,ProductName,UnitPrice
+
+###
+GET https://localhost:5101/catalog/products(77)/
+    ?$select=ProductId,ProductName,UnitPrice
+
+###
+GET https://localhost:5101/catalog/categories/
+    ?$select=CategoryId,CategoryName
+    &$expand=Products
+
+###
+GET https://localhost:5101/catalog/categories(8)/
+    ?$select=CategoryId,CategoryName
+    &$expand=Products
