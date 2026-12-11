@@ -24,6 +24,7 @@ builder.Logging.AddSerilog(logger);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApi();
 builder.Services.AddNorthwindContext();
+
 builder.Services.AddHttpLogging(options =>
 {
     // Add the Origin header so it will not be redacted.
@@ -35,6 +36,7 @@ builder.Services.AddHttpLogging(options =>
     // By default, the response body is not included.
     options.LoggingFields = HttpLoggingFields.All;
 });
+
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(name: "northwindMvc",
@@ -43,9 +45,11 @@ builder.Services.AddCors(options =>
             policy.WithOrigins("http://localhost:5072");
         });
 });
+
 // Authorization and Authentication using JWT Bearer
-builder.Services.AddAuthorization();
-builder.Services.AddAuthentication(defaultScheme: "Bearer")
+builder.Services
+    .AddAuthorization()
+    .AddAuthentication(defaultScheme: "Bearer")
     .AddJwtBearer();
 
 
