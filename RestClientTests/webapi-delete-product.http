@@ -1,1 +1,1 @@
-DELETE http://localhost:5071/api/products/78
+DELETE https://localhost:5101/catalog/products/2078
