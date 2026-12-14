@@ -31,3 +31,10 @@ GET https://localhost:5101/catalog/categories/
 GET https://localhost:5101/catalog/categories(8)/
     ?$select=CategoryId,CategoryName
     &$expand=Products
+
+###
+GET https://localhost:5101/catalog/products
+    ?$filter=contains(ProductName, 'ch') and UnitPrice lt 44.95
+    &$orderby=Supplier/Country,UnitPrice
+    &$select=ProductName,UnitPrice
+    &$expand=Supplier
