@@ -1,10 +1,17 @@
+using Microsoft.EntityFrameworkCore;
 using Northwind.GraphQL;
+using Packt.Shared;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddNorthwindContext();
+builder.Services.AddDbContextFactory<NorthwindContext>(lifetime: ServiceLifetime.Scoped);
+
 builder.Services
     .AddGraphQLServer()
+    .RegisterDbContextFactory<NorthwindContext>()
     .AddQueryType<Query>();
+
 
 var app = builder.Build();
 
