@@ -2,5 +2,5 @@
     "csharp-dev-tools.solutionViewer.selectedWorkspaceSolutions": [
         "Chapter08-Protecting-Data-and-Applications/Chapter08.sln"
     ],
-    "dotnet.defaultSolution": "Chapter11-GraphQL/Chapter11-GraphQL.sln"
+    "dotnet.defaultSolution": "Chapter12-gRPC/Chapter12-gRPC.sln"
 }
