@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Northwind._GraphQL.Client.Console</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageReference Include="StrawberryShake.Server" Version="16.8.2" />
+    <PackageReference Include="StrawberryShake.Transport.Http" Version="16.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+      <Compile Remove="Generated/NorthwindClient.StrawberryShake.cs" />
+      <Using Include="System.Console" Static="true" />
+   </ItemGroup>
+</Project>

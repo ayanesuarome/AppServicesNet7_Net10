@@ -10,8 +10,8 @@ builder.Services.AddDbContextFactory<NorthwindContext>(lifetime: ServiceLifetime
 builder.Services
     .AddGraphQLServer()
     .RegisterDbContextFactory<NorthwindContext>()
-    .AddQueryType<Query>();
-
+    .AddQueryType<Query>()
+    .AddMutationType<Mutation>();
 
 var app = builder.Build();
 

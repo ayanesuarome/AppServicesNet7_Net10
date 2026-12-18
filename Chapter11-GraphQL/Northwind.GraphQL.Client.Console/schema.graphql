@@ -1,0 +1,177 @@
+schema {
+  query: Query
+}
+
+type Query {
+  greeting: String!
+  farewell: String!
+  rollTheDie: Int!
+  categories: [Category!]!
+  category(categoryId: Int!): Category
+  products: [Product!]!
+  productsInCategory(categoryId: Int!): [Product!]!
+}
+
+type Product {
+  productId: Int!
+  productName: String!
+  supplierId: Int
+  categoryId: Int
+  quantityPerUnit: String
+  unitPrice: Decimal
+  unitsInStock: Short
+  unitsOnOrder: Short
+  reorderLevel: Short
+  discontinued: Boolean!
+  category: Category
+  orderDetails: [OrderDetail!]!
+  supplier: Supplier
+}
+
+type Category {
+  categoryId: Int!
+  categoryName: String!
+  description: String
+  picture: [UnsignedByte!]
+  products: [Product!]!
+}
+
+"The `Short` scalar type represents a signed 16-bit integer."
+scalar Short
+
+"The `Decimal` scalar type represents a decimal floating-point number with high precision."
+scalar Decimal
+
+type OrderDetail {
+  orderId: Int!
+  productId: Int!
+  unitPrice: Decimal!
+  quantity: Short!
+  discount: Float!
+  order: Order!
+  product: Product!
+}
+
+type Supplier {
+  supplierId: Int!
+  companyName: String!
+  contactName: String
+  contactTitle: String
+  address: String
+  city: String
+  region: String
+  postalCode: String
+  country: String
+  phone: String
+  fax: String
+  homePage: String
+  products: [Product!]!
+}
+
+"The `UnsignedByte` scalar type represents an unsigned 8-bit integer."
+scalar UnsignedByte
+
+type Order {
+  orderId: Int!
+  customerId: String
+  employeeId: Int
+  orderDate: DateTime
+  requiredDate: DateTime
+  shippedDate: DateTime
+  shipVia: Int
+  freight: Decimal
+  shipName: String
+  shipAddress: String
+  shipCity: String
+  shipRegion: String
+  shipPostalCode: String
+  shipCountry: String
+  customer: Customer
+  employee: Employee
+  orderDetails: [OrderDetail!]!
+  shipViaNavigation: Shipper
+}
+
+type Shipper {
+  shipperId: Int!
+  companyName: String!
+  phone: String
+  orders: [Order!]!
+}
+
+type Employee {
+  employeeId: Int!
+  lastName: String!
+  firstName: String!
+  title: String
+  titleOfCourtesy: String
+  birthDate: DateTime
+  hireDate: DateTime
+  address: String
+  city: String
+  region: String
+  postalCode: String
+  country: String
+  homePhone: String
+  extension: String
+  photo: [UnsignedByte!]
+  notes: String
+  reportsTo: Int
+  photoPath: String
+  inverseReportsToNavigation: [Employee!]!
+  orders: [Order!]!
+  reportsToNavigation: Employee
+  territories: [Territory!]!
+  lastRefreshed: DateTime!
+}
+
+type Customer {
+  customerId: String!
+  companyName: String!
+  contactName: String
+  contactTitle: String
+  address: String
+  city: String
+  region: String
+  postalCode: String
+  country: String
+  phone: String
+  fax: String
+  orders: [Order!]!
+  customerTypes: [CustomerDemographic!]!
+}
+
+"The `DateTime` scalar type represents a date and time with time zone offset information."
+scalar DateTime
+
+type CustomerDemographic {
+  customerTypeId: String!
+  customerDesc: String
+  customers: [Customer!]!
+}
+
+type Territory {
+  territoryId: String!
+  territoryDescription: String!
+  regionId: Int!
+  region: Region!
+  employees: [Employee!]!
+}
+
+type Region {
+  regionId: Int!
+  regionDescription: String!
+  territories: [Territory!]!
+}
+
+"The purpose of the `cost` directive is to define a `weight` for GraphQL types, fields, and arguments. Static analysis can use these weights when calculating the overall cost of a query or response."
+directive @cost(
+  "The `weight` argument defines what value to add to the overall cost for every appearance, or possible appearance, of a type, field, argument, etc."
+  weight: String!
+) on
+  | SCALAR
+  | OBJECT
+  | FIELD_DEFINITION
+  | ARGUMENT_DEFINITION
+  | ENUM
+  | INPUT_FIELD_DEFINITION
